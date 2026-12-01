@@ -1,11 +1,14 @@
 services:
   sstable-api:
     build: .
-    image: sstable-compact-api:1.0.0
+    image: sstable-compact-api:1.1.0
     ports:
       - "8000:8000"
     environment:
       SSTABLE_DATA_DIR: /data
+      # 生产必须显式设置 64 位十六进制种子；留空使用固定演示种子，
+      # 以便容器重启后旧凭证仍可核验。
+      RECEIPT_SIGNING_SEED: ${RECEIPT_SIGNING_SEED:-}
     volumes:
       # 只读挂载模拟 SSTable 目录，服务全程不写盘
       - ./data:/data:ro
