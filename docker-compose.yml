@@ -1,0 +1,12 @@
+services:
+  sstable-api:
+    build: .
+    image: sstable-compact-api:1.0.0
+    ports:
+      - "8000:8000"
+    environment:
+      SSTABLE_DATA_DIR: /data
+    volumes:
+      # 只读挂载模拟 SSTable 目录，服务全程不写盘
+      - ./data:/data:ro
+    restart: unless-stopped
